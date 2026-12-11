@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartTravel AI - Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-logo">
+
+            <h2>✈ SmartTravel AI</h2>
+
+            <p>Admin Panel</p>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <button
+                class="sidebar-item active"
+                data-section="dashboardSection">
+
+                📊
+                <span>Dashboard</span>
+
+            </button>
+
+
+            <button
+                class="sidebar-item"
+                data-section="usersSection">
+
+                👥
+                <span>Users</span>
+
+            </button>
+
+
+            <button
+                class="sidebar-item"
+                data-section="destinationsSection">
+
+                📍
+                <span>Destinations</span>
+
+            </button>
+
+
+            <button
+                class="sidebar-item"
+                data-section="tripsSection">
+
+                ✈️
+                <span>Trips</span>
+
+            </button>
+
+
+            <button
+                class="sidebar-item"
+                data-section="settingsSection">
+
+                ⚙️
+                <span>Settings</span>
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout"
+               class="logout-sidebar">
+
+                🚪
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="admin-main">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="admin-topbar">
+
+            <div>
+
+                <h1 id="pageTitle">
+                    Admin Dashboard
+                </h1>
+
+                <p>
+                    Manage your SmartTravel AI system
+                </p>
+
+            </div>
+
+
+            <div class="admin-user">
+
+                <span>
+                    Welcome, {{ user_name }}
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             DASHBOARD SECTION
+        ========================= -->
+
+        <section
+            id="dashboardSection"
+            class="admin-section active-section">
+
+            <div class="section-heading">
+
+                <h2>📊 Admin Overview</h2>
+
+                <p>
+                    Monitor your SmartTravel AI platform.
+                </p>
+
+            </div>
+
+
+            <div class="admin-stats">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        👥
+                    </div>
+
+                    <h3 id="adminTotalUsers">
+                        0
+                    </h3>
+
+                    <p>
+                        Total Users
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        ✈️
+                    </div>
+
+                    <h3 id="adminTotalTrips">
+                        0
+                    </h3>
+
+                    <p>
+                        Total Trips
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        📍
+                    </div>
+
+                    <h3 id="adminTotalDestinations">
+                        0
+                    </h3>
+
+                    <p>
+                        Destinations
+                    </p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+                        💰
+                    </div>
+
+                    <h3 id="adminTotalBudget">
+                        ₹0
+                    </h3>
+
+                    <p>
+                        Planned Budget
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-bottom">
+
+    <!-- RECENT TRIPS -->
+
+    <div class="recent-trips-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h3>✈️ Recent Trips</h3>
+
+                <p>
+                    Latest trips created by users
+                </p>
+
+            </div>
+
+            <button
+                id="viewAllTrips"
+                class="small-btn">
+
+                View All
+
+            </button>
+
+        </div>
+
+
+        <div id="recentTripsResult">
+
+            <p>
+                Loading recent trips...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="quick-actions-card">
+
+        <h3>⚡ Quick Actions</h3>
+
+        <p>
+            Quickly access admin features.
+        </p>
+
+
+        <button
+            class="quick-action-btn"
+            data-target="usersSection">
+
+            👥 Manage Users
+
+        </button>
+
+
+        <button
+            class="quick-action-btn"
+            data-target="destinationsSection">
+
+            📍 Manage Destinations
+
+        </button>
+
+
+        <button
+            class="quick-action-btn"
+            data-target="tripsSection">
+
+            ✈️ Manage Trips
+
+        </button>
+
+    </div>
+
+</div>
+
+        </section>
+
+
+
+        <!-- =========================
+             USERS SECTION
+        ========================= -->
+
+        <section
+            id="usersSection"
+            class="admin-section">
+
+            <div class="section-heading">
+
+                <h2>👥 User Management</h2>
+
+                <p>
+                    View and manage registered users.
+                </p>
+
+            </div>
+
+
+            <button id="loadAdminUsers"
+                    class="primary-btn">
+
+                Load Users
+
+            </button>
+
+
+            <div id="adminUsersResult">
+
+                <p>
+                    Click "Load Users" to view users.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             DESTINATIONS SECTION
+        ========================= -->
+
+        <section
+            id="destinationsSection"
+            class="admin-section">
+
+            <div class="section-heading">
+
+                <h2>📍 Destination Management</h2>
+
+                <p>
+                    Add and manage travel destinations.
+                </p>
+
+            </div>
+
+
+            <button
+                id="showDestinationForm"
+                class="primary-btn">
+
+                + Add Destination
+
+            </button>
+
+
+            <!-- DESTINATION FORM -->
+
+            <div
+                id="destinationForm"
+                class="destination-form"
+                style="display:none;">
+
+                <h3>
+                    Add New Destination
+                </h3>
+
+
+                <div class="form-row">
+
+                    <div>
+
+                        <label>
+                            Destination Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="destinationName"
+                            placeholder="Example: Mumbai">
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            State
+                        </label>
+
+                        <input
+                            type="text"
+                            id="destinationState"
+                            placeholder="Example: Maharashtra">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-row">
+
+                    <div>
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select id="destinationCategory">
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option value="Beach">
+                                Beach
+                            </option>
+
+                            <option value="Mountain">
+                                Mountain
+                            </option>
+
+                            <option value="Historical">
+                                Historical
+                            </option>
+
+                            <option value="Nature">
+                                Nature
+                            </option>
+
+                            <option value="Adventure">
+                                Adventure
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Budget
+                        </label>
+
+                        <select id="destinationBudget">
+
+                            <option value="">
+                                Select Budget
+                            </option>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <label>
+                    Best For
+                </label>
+
+                <input
+                    type="text"
+                    id="destinationBestFor"
+                    placeholder="Family, Nature, Adventure">
+
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    id="destinationDescription"
+                    rows="4"
+                    placeholder="Enter destination description">
+                </textarea>
+
+
+                <div class="form-buttons">
+
+                    <button
+                        id="addDestination"
+                        class="primary-btn">
+
+                        Add Destination
+
+                    </button>
+
+
+                    <button
+                        id="cancelDestination"
+                        class="secondary-btn">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+
+                <div id="destinationFormResult"></div>
+
+            </div>
+
+
+
+            <!-- DESTINATION LIST -->
+
+            <div class="management-card">
+
+                <div class="management-header">
+
+                    <h3>
+                        Available Destinations
+                    </h3>
+
+                    <button
+                        id="loadDestinations"
+                        class="primary-btn">
+
+                        Load Destinations
+
+                    </button>
+
+                </div>
+
+
+                <div id="adminDestinationsResult">
+
+                    <p>
+                        Click "Load Destinations"
+                        to view destinations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             TRIPS SECTION
+        ========================= -->
+
+        <section
+            id="tripsSection"
+            class="admin-section">
+
+            <div class="section-heading">
+
+                <h2>✈️ Trip Management</h2>
+
+                <p>
+                    View and manage trips created by users.
+                </p>
+
+            </div>
+
+
+            <button
+                id="loadAdminTrips"
+                class="primary-btn">
+
+                Load Trips
+
+            </button>
+
+
+            <div
+                id="adminTripsResult"
+                class="management-card">
+
+                <p>
+                    Click "Load Trips"
+                    to view user trips.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+       <!-- ==========================================
+     ADMIN SETTINGS
+     ========================================== -->
+
+<section id="settingsSection" class="admin-section">
+
+    <div class="settings-layout">
+
+        <!-- LEFT SETTINGS MENU -->
+
+        <div class="settings-menu">
+
+            <button
+                class="settings-menu-item active"
+                data-settings="adminProfile">
+
+                👤
+                <span>Admin Profile</span>
+
+            </button>
+
+
+            <button
+                class="settings-menu-item"
+                data-settings="securitySettings">
+
+                🔐
+                <span>Security</span>
+
+            </button>
+
+
+            <button
+                class="settings-menu-item"
+                data-settings="systemSettings">
+
+                ⚙️
+                <span>System Settings</span>
+
+            </button>
+
+
+            <button
+                class="settings-menu-item"
+                data-settings="notificationSettings">
+
+                🔔
+                <span>Notifications</span>
+
+            </button>
+
+
+            <button
+                class="settings-menu-item"
+                data-settings="appearanceSettings">
+
+                🎨
+                <span>Appearance</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT SETTINGS CONTENT -->
+
+        <div class="settings-content">
+
+
+            <!-- ==================================
+                 ADMIN PROFILE
+                 ================================== -->
+
+ <div
+    id="adminProfile"
+    class="settings-panel active">
+
+    <div class="settings-panel-header">
+
+        <h3>👤 Admin Profile</h3>
+
+        <p>
+            Manage your administrator account information.
+        </p>
+
+    </div>
+
+
+    <div class="settings-form-grid">
+
+        <div class="settings-field">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                id="adminName"
+                placeholder="Admin Name"
+            >
+
+        </div>
+
+
+        <div class="settings-field">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="adminEmail"
+                readonly
+            >
+
+        </div>
+
+
+        <div class="settings-field">
+
+            <label>Account Created</label>
+
+            <input
+                type="text"
+                id="adminCreatedAt"
+                readonly
+            >
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="saveAdminProfileBtn"
+        class="settings-primary-btn">
+
+        💾 Save Profile
+
+    </button>
+
+</div>
+
+
+            <!-- ==================================
+                 SECURITY
+                 ================================== -->
+
+            <div
+                id="securitySettings"
+                class="settings-panel">
+
+                <div class="settings-panel-header">
+
+                    <h3>🔐 Security</h3>
+
+                    <p>
+                        Manage your account security.
+                    </p>
+
+                </div>
+
+
+                <div class="security-card">
+
+                    <div class="security-icon">
+                        🔑
+                    </div>
+
+                    <div class="security-info">
+
+                        <h4>Change Password</h4>
+
+                        <p>
+                            Update your password regularly
+                            to keep your account secure.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-form-grid">
+
+                    <div class="settings-field">
+
+                        <label>Current Password</label>
+
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            placeholder="Enter current password"
+                        >
+
+                    </div>
+
+
+                    <div></div>
+
+
+                    <div class="settings-field">
+
+                        <label>New Password</label>
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            placeholder="Enter new password"
+                        >
+
+                    </div>
+
+
+                    <div class="settings-field">
+
+                        <label>Confirm Password</label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm new password"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="changePasswordBtn"
+                    class="settings-primary-btn">
+
+                    🔐 Update Password
+
+                </button>
+
+            </div>
+
+
+            <!-- ==================================
+                 SYSTEM SETTINGS
+                 ================================== -->
+
+            <div
+    id="systemSettings"
+    class="settings-panel">
+
+    <div class="settings-panel-header">
+
+        <h3>⚙️ System Settings</h3>
+
+        <p>
+            Manage system behavior.
+        </p>
+
+    </div>
+
+
+    <div class="setting-row">
+
+        <div>
+
+            <h4>Auto Refresh</h4>
+
+            <p>
+                Automatically refresh dashboard data.
+            </p>
+
+        </div>
+
+
+        <label class="toggle-switch">
+
+            <input
+                type="checkbox"
+                id="autoRefresh"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+
+    <div class="setting-row">
+
+        <div>
+
+            <h4>Maintenance Mode</h4>
+
+            <p>
+                Temporarily disable user access.
+            </p>
+
+        </div>
+
+
+        <label class="toggle-switch">
+
+            <input
+                type="checkbox"
+                id="maintenanceMode"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="saveSettingsBtn"
+        class="settings-primary-btn">
+
+        💾 Save Settings
+
+    </button>
+
+</div>
+
+
+            <!-- ==================================
+                 NOTIFICATIONS
+                 ================================== -->
+
+            <div
+    id="notificationSettings"
+    class="settings-panel">
+
+    <div class="settings-panel-header">
+
+        <h3>🔔 Notifications</h3>
+
+        <p>
+            Manage admin notification preferences.
+        </p>
+
+    </div>
+
+
+    <div class="setting-row">
+
+        <div>
+
+            <h4>Email Notifications</h4>
+
+            <p>
+                Receive important admin notifications.
+            </p>
+
+        </div>
+
+
+        <label class="toggle-switch">
+
+            <input
+                type="checkbox"
+                id="emailNotifications"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+
+    <div class="setting-row">
+
+        <div>
+
+            <h4>Trip Notifications</h4>
+
+            <p>
+                Receive notifications about user trips.
+            </p>
+
+        </div>
+
+
+        <label class="toggle-switch">
+
+            <input
+                type="checkbox"
+                id="tripNotifications"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="saveNotificationSettingsBtn"
+        class="settings-primary-btn">
+
+        💾 Save Notifications
+
+    </button>
+
+</div>
+
+
+            <!-- ==================================
+                 APPEARANCE
+                 ================================== -->
+
+            <div
+                id="appearanceSettings"
+                class="settings-panel">
+
+                <div class="settings-panel-header">
+
+                    <h3>🎨 Appearance</h3>
+
+                    <p>
+                        Customize your admin dashboard appearance.
+                    </p>
+
+                </div>
+
+
+                <div class="appearance-options">
+
+    <div
+        class="appearance-card"
+        id="lightModeCard">
+
+        <div class="appearance-preview light-preview">
+            ☀️
+        </div>
+
+        <h4>Light Mode</h4>
+
+        <p>
+            Clean and professional interface.
+        </p>
+
+    </div>
+
+
+    <div
+        class="appearance-card"
+        id="darkModeCard">
+
+        <div class="appearance-preview dark-preview">
+            🌙
+        </div>
+
+        <h4>Dark Mode</h4>
+
+        <p>
+            Comfortable interface for low light.
+        </p>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CURRENT ADMIN ID -->
+
+<input
+    type="hidden"
+    id="currentAdminId"
+    value="{{ session['user_id'] }}">
+
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+
+</html>
